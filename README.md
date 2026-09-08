@@ -148,7 +148,7 @@ $$
 =
 \frac{1}{T}
 \sum_{t=1}^{T}
-|F_{model}(t)-F_{benchmark}(t)|
+\left|F_{model}(t)-F_{benchmark}(t)\right|
 $$
 
 **Maximum Absolute Gap**
@@ -157,7 +157,7 @@ $$
 \text{Maximum Absolute Gap}
 =
 \max_t
-|F_{model}(t)-F_{benchmark}(t)|
+\left|F_{model}(t)-F_{benchmark}(t)\right|
 $$
 
 This provides an external reasonableness check on the model's multi-year default projections.
