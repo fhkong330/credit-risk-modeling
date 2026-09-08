@@ -29,9 +29,9 @@ The original rating categories are simplified into four states:
 
 Default is treated as an absorbing state:
 
-\[
+$$
 P(D \rightarrow D) = 1
-\]
+$$
 
 The resulting transition matrix is normalized so that each row represents a valid probability distribution.
 
@@ -39,48 +39,47 @@ The resulting transition matrix is normalized so that each row represents a vali
 
 Future rating distributions are projected using a time-homogeneous Markov chain.
 
-For an initial rating distribution \(v_0\),
+For an initial rating distribution $v_0$:
 
-\[
+$$
 v_{t+1} = v_t P
-\]
+$$
 
-where \(P\) is the one-year transition matrix.
+where $P$ is the one-year transition matrix.
 
-Therefore,
+Therefore:
 
-\[
+$$
 v_t = v_0 P^t
-\]
+$$
 
 The framework generates rating distributions for initial A, BBB, and BB states over a 10-year horizon.
 
-Because default is absorbing, the probability mass in the default state at year \(t\) represents the cumulative probability of default by that year.
+Because default is absorbing, the probability mass in the default state at year $t$ represents the cumulative probability of default by that year.
 
 ### 3. Default Probability Modeling
 
-From the cumulative default curve \(F(t)\), several credit risk measures are derived.
+From the cumulative default curve $F(t)$, several credit risk measures are derived.
 
 **Survival Probability**
 
-\[
+$$
 S(t) = 1 - F(t)
-\]
+$$
 
 **Marginal Default Probability**
 
-\[
+$$
 m(t) = F(t) - F(t-1)
-\]
+$$
 
 **Hazard Rate**
 
-\[
-h(t)
-=
+$$
+h(t) =
 \frac{F(t)-F(t-1)}
 {1-F(t-1)}
-\]
+$$
 
 The hazard rate represents the conditional probability of default during a period, given that the firm has survived to the beginning of that period.
 
@@ -96,41 +95,41 @@ Hazard rates are averaged within predefined time segments to produce a smoother 
 
 An exponential hazard curve is fitted separately for each rating:
 
-\[
+$$
 h(t) = a e^{bt}
-\]
+$$
 
-where \(a\) controls the hazard level and \(b\) captures how default intensity changes over time.
+where $a$ controls the hazard level and $b$ captures how default intensity changes over time.
 
 ### 5. Expected Time to Default
 
 Expected time to default is estimated using absorbing Markov chain theory.
 
-After removing the absorbing default state, the transient transition matrix is denoted by \(Q\).
+After removing the absorbing default state, the transient transition matrix is denoted by $Q$.
 
 The fundamental matrix is:
 
-\[
+$$
 N = (I-Q)^{-1}
-\]
+$$
 
-where each element \(N_{ij}\) represents the expected number of periods spent in transient state \(j\) before default when starting from state \(i\).
+where each element $N_{ij}$ represents the expected number of periods spent in transient state $j$ before default when starting from state $i$.
 
 Expected time to default is then:
 
-\[
+$$
 ETD = N\mathbf{1}
-\]
+$$
 
 ### 6. Stress Testing
 
 A stressed transition matrix is constructed by increasing one-year default probabilities by 50%:
 
-\[
+$$
 P_{i,D}^{stress}
 =
 1.5P_{i,D}^{base}
-\]
+$$
 
 The remaining non-default transition probabilities are proportionally rescaled so that each row continues to sum to one.
 
@@ -144,22 +143,22 @@ Validation is measured using:
 
 **Mean Absolute Gap**
 
-\[
+$$
 \text{Mean Absolute Gap}
 =
 \frac{1}{T}
 \sum_{t=1}^{T}
 |F_{model}(t)-F_{benchmark}(t)|
-\]
+$$
 
 **Maximum Absolute Gap**
 
-\[
+$$
 \text{Maximum Absolute Gap}
 =
 \max_t
 |F_{model}(t)-F_{benchmark}(t)|
-\]
+$$
 
 This provides an external reasonableness check on the model's multi-year default projections.
 
