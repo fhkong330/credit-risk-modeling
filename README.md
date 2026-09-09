@@ -125,11 +125,7 @@ $$
 
 A stressed transition matrix is constructed by increasing one-year default probabilities by 50%:
 
-$$
-P_{i,D}^{stress}
-=
-1.5P_{i,D}^{base}
-$$
+`P_stress(i,D) = 1.5 × P_base(i,D)`
 
 The remaining non-default transition probabilities are proportionally rescaled so that each row continues to sum to one.
 
@@ -143,22 +139,11 @@ Validation is measured using:
 
 **Mean Absolute Gap**
 
-$$
-\text{Mean Absolute Gap}
-=
-\frac{1}{T}
-\sum_{t=1}^{T}
-\left|F_{model}(t)-F_{benchmark}(t)\right|
-$$
+`Mean Absolute Gap = (1/T) × Σ |F_model(t) - F_benchmark(t)|`
 
 **Maximum Absolute Gap**
 
-$$
-\text{Maximum Absolute Gap}
-=
-\max_t
-\left|F_{model}(t)-F_{benchmark}(t)\right|
-$$
+`Maximum Absolute Gap = max_t |F_model(t) - F_benchmark(t)|`
 
 This provides an external reasonableness check on the model's multi-year default projections.
 
